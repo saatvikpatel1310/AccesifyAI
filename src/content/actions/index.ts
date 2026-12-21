@@ -1,7 +1,9 @@
 import type { Feature } from '../engine';
 import { live } from '../engine';
 import { register } from '../router';
+import { locate, runAudit } from '../audit';
 import { extract } from './article';
+import { findImages, setAlt } from './images';
 import * as hints from './hints';
 import * as reader from './reader';
 import * as speech from './speech';
@@ -24,6 +26,10 @@ register(
     },
     selection: async () => ({ text: getSelection()?.toString().trim() ?? '' }),
     hints: async (req) => ({ on: hints.toggle(req.on) }),
+    audit: async () => runAudit(),
+    locate: async (req) => ({ found: locate(req.id) }),
+    images: async () => findImages(),
+    'set-alt': async (req) => ({ ok: setAlt(req.id, req.alt) }),
     voice: async (req) => (req.on ? voice.start() : (voice.stop(), { ok: true })),
   },
   () => {
