@@ -11,11 +11,11 @@ const CSS = `
   .hints { position: fixed; inset: 0; pointer-events: none; }
   .hint {
     position: fixed; top: 0; left: 0;
-    min-width: 22px; padding: 3px 6px 4px; border-radius: 6px;
+    min-width: 18px; padding: 2px 4px 3px; border-radius: 5px;
     background: #ffd23f; color: #16140f;
     border: 1.5px solid #16140f;
     box-shadow: 0 2px 0 #16140f;
-    font: 700 13px/1 ui-monospace, "Cascadia Mono", "SF Mono", monospace;
+    font: 700 12px/1 ui-monospace, "Cascadia Mono", "SF Mono", monospace;
     text-align: center;
   }
   .hint.dim { opacity: .25; }
@@ -88,7 +88,11 @@ function draw(): void {
     const tag = document.createElement('span');
     tag.className = 'hint';
     tag.textContent = String(i + 1);
-    tag.style.transform = `translate(${Math.max(0, Math.round(r.left - 4))}px, ${Math.max(0, Math.round(r.top - 6))}px)`;
+    // Sit on the element's top-left corner, mostly above it, so the label
+    // covers as little as possible of the words you read to choose it.
+    const x = Math.round(Math.max(2, r.left - 6));
+    const y = Math.round(Math.max(2, Math.min(innerHeight - 18, r.top - 13)));
+    tag.style.transform = `translate(${x}px, ${y}px)`;
     frag.append(tag);
   });
   const banner = document.createElement('div');
