@@ -8,7 +8,7 @@ import { score } from '../../src/content/audit/index';
 // contrast are covered by the end-to-end suite in a real browser.
 function ctx(): Ctx {
   let n = 0;
-  return { doc: document, visible: () => true, ours: () => false, track: () => `t${++n}` };
+  return { doc: document, visible: () => true, rendered: () => true, ours: () => false, track: () => `t${++n}` };
 }
 
 const rule = (id: string) => RULES.find((r) => r.meta.id === id)!;

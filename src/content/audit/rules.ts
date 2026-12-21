@@ -12,6 +12,8 @@ export interface Ctx {
   doc: Document;
   /** Is the element rendered and visible to a sighted user? */
   visible(el: Element): boolean;
+  /** Is it rendered at all (even at zero size)? Keyboard and screen readers still reach it. */
+  rendered(el: Element): boolean;
   /** Give the element an id that `locate` can find later. */
   track(el: Element): string;
   /** Skip elements Accesify itself added. */
@@ -156,7 +158,7 @@ const linkName: Rule = {
     const findings: Omit<Finding, 'rule'>[] = [];
     let checked = 0;
     for (const el of ctx.doc.querySelectorAll('a[href], [role="link"]')) {
-      if (ctx.ours(el) || isHiddenFromAT(el) || !ctx.visible(el)) continue;
+      if (ctx.ours(el) || isHiddenFromAT(el) || !ctx.rendered(el)) continue;
       checked++;
       if (!accessibleName(el)) findings.push(finding(ctx, el, 'serious', 'Link has no accessible name'));
     }
@@ -177,7 +179,7 @@ const buttonName: Rule = {
     const findings: Omit<Finding, 'rule'>[] = [];
     let checked = 0;
     for (const el of ctx.doc.querySelectorAll('button, [role="button"], input[type="button"]')) {
-      if (ctx.ours(el) || isHiddenFromAT(el) || !ctx.visible(el)) continue;
+      if (ctx.ours(el) || isHiddenFromAT(el) || !ctx.rendered(el)) continue;
       checked++;
       if (!accessibleName(el)) findings.push(finding(ctx, el, 'critical', 'Button has no accessible name'));
     }

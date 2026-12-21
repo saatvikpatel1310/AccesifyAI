@@ -27,6 +27,11 @@ export function score(results: Pick<RuleResult, 'findings'>[]): number {
 
 let registry = new Map<string, WeakRef<Element>>();
 
+function rendered(el: Element): boolean {
+  if (typeof el.checkVisibility === 'function') return el.checkVisibility({ visibilityProperty: true });
+  return el.getClientRects().length > 0;
+}
+
 function visible(el: Element): boolean {
   if (typeof el.checkVisibility === 'function') {
     if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
@@ -45,6 +50,7 @@ export function runAudit(): AuditReport {
   const ctx: Ctx = {
     doc: document,
     visible,
+    rendered,
     ours: (el) => isOurs(el),
     track(el) {
       const id = `f${++next}`;
