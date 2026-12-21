@@ -54,8 +54,11 @@ export class Sheet {
 let shadow: ShadowRoot | null = null;
 let hostEl: HTMLElement | null = null;
 
+// Note: no `:host { all: … !important }` here. In the cascade an !important
+// :host rule from inside the shadow tree beats the host's own inline
+// !important styles, which would silently drop its fixed position and
+// z-index and paint our UI underneath the site's sticky headers.
 const HOST_CSS = `
-  :host { all: initial !important; }
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
 `;

@@ -160,6 +160,12 @@ test('click hints number the controls and a typed number clicks one', async () =
   await panel.getByRole('button', { name: /Click hints/ }).click();
   const hints = page.locator('#accesify-ui').locator('.hint');
   await expect.poll(() => hints.count()).toBeGreaterThan(4);
+  // Regression: the overlay must stack above the site's sticky header.
+  const host = await page.evaluate(() => {
+    const s = getComputedStyle(document.getElementById('accesify-ui')!);
+    return { position: s.position, z: s.zIndex };
+  });
+  expect(host).toEqual({ position: 'fixed', z: '2147483647' });
   await page.bringToFront();
   await page.keyboard.press('2');
   await expect.poll(() => page.evaluate(() => (window as unknown as { clicked: string }).clicked)).toBe('Travel');
@@ -215,7 +221,7 @@ test('images without alt text can be described and fixed', async () => {
   // The figure's caption becomes the heuristic description.
   await expect(items.first().locator('textarea')).toHaveValue('A sleeper service crossing the Alps shortly after dawn.');
   await items.first().getByRole('button', { name: 'Apply' }).click();
-  await expect(page.locator('figure img')).toHaveAttribute('alt', 'A sleeper service crossing the Alps shortly after dawn.');
+  await expect(page.locator('img[src="train.svg"]')).toHaveAttribute('alt', 'A sleeper service crossing the Alps shortly after dawn.');
 });
 
 test('summaries fall back to extractive key points without a model', async () => {

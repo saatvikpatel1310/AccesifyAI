@@ -26,7 +26,7 @@ const CSS = `
   }
   .reader[data-theme="sepia"] { --bg: #f1e5cc; --fg: #2b2116; --muted: #6f5d45; --rule: #ddcba8; --accent: #94400f; }
   .reader[data-theme="night"] { --bg: #14120f; --fg: #ece4d6; --muted: #a59a88; --rule: #2d2923; --accent: #f0a35e; --mark: rgba(240, 163, 94, .3); }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes rise { from { transform: translateY(8px); } }
   @media (prefers-reduced-motion: reduce) { .reader { animation: none; } }
 
   .progress { position: sticky; top: 0; height: 3px; background: transparent; z-index: 2; }
