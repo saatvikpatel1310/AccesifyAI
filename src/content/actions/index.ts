@@ -2,8 +2,10 @@ import type { Feature } from '../engine';
 import { live } from '../engine';
 import { register } from '../router';
 import { extract } from './article';
+import * as hints from './hints';
 import * as reader from './reader';
 import * as speech from './speech';
+import * as voice from './voice';
 
 /**
  * Wires one-shot actions into the message router. Imported for its side
@@ -21,11 +23,15 @@ register(
       return { title, byline, text, lang, words };
     },
     selection: async () => ({ text: getSelection()?.toString().trim() ?? '' }),
+    hints: async (req) => ({ on: hints.toggle(req.on) }),
+    voice: async (req) => (req.on ? voice.start() : (voice.stop(), { ok: true })),
   },
   () => {
     speech.destroy();
     reader.close();
-    live.set({ readerOpen: false, speaking: 'idle' });
+    hints.hide();
+    voice.stop();
+    live.set({ readerOpen: false, speaking: 'idle', hints: false });
   },
 );
 
