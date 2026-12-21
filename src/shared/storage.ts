@@ -25,6 +25,18 @@ interface Raw {
 
 const area = () => chrome.storage.local;
 
+/**
+ * Writes are read-modify-write on a shared object, so two quick changes
+ * (pick "This site", then a profile) could interleave and lose one. Chain
+ * every write onto a single queue.
+ */
+let queue: Promise<unknown> = Promise.resolve();
+function serial<T>(fn: () => Promise<T>): Promise<T> {
+  const run = queue.then(fn, fn);
+  queue = run.catch(() => {});
+  return run;
+}
+
 /** The storage key for a URL, or null for pages we never touch. */
 export function hostOf(url: string | undefined | null): string | null {
   if (!url) return null;
@@ -48,7 +60,11 @@ export async function load(host: string | null): Promise<Resolved> {
   return resolve(raw, host);
 }
 
-export async function save(host: string | null, scope: Scope, settings: Settings): Promise<void> {
+export function save(host: string | null, scope: Scope, settings: Settings): Promise<void> {
+  return serial(() => saveNow(host, scope, settings));
+}
+
+async function saveNow(host: string | null, scope: Scope, settings: Settings): Promise<void> {
   const clean = normalize(settings);
   if (scope === 'global' || !host) {
     await area().set({ global: clean });
@@ -62,7 +78,11 @@ export async function save(host: string | null, scope: Scope, settings: Settings
  * Change where a site's settings come from. Moving to 'site' forks the
  * current global settings; moving back to 'global' forgets the fork.
  */
-export async function setScope(host: string, scope: Scope): Promise<Resolved> {
+export function setScope(host: string, scope: Scope): Promise<Resolved> {
+  return serial(() => setScopeNow(host, scope));
+}
+
+async function setScopeNow(host: string, scope: Scope): Promise<Resolved> {
   const raw = (await area().get(['global', 'sites'])) as Raw;
   const sites = { ...(raw.sites ?? {}) };
   if (scope === 'site') {

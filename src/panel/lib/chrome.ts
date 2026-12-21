@@ -136,6 +136,8 @@ export function useSettings(host: string | null): SettingsApi {
     (next: Scope) => {
       const h = latest.current.host;
       if (!h) return;
+      setScopeState(next);
+      latest.current = { ...latest.current, scope: next };
       void setScope(h, next).then((r) => {
         setSettings(r.settings);
         setScopeState(r.scope);
