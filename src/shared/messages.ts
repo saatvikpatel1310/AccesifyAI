@@ -59,6 +59,6 @@ export function isBroadcast(msg: unknown): msg is Broadcast {
 }
 
 /** Send a typed request to a tab's content script. */
-export function ask<T extends RequestType>(tabId: number, req: RequestOf<T>): Promise<ReplyOf<T>> {
+export function ask<T extends RequestType>(tabId: number, req: { type: T } & RequestOf<T>): Promise<ReplyOf<T>> {
   return chrome.tabs.sendMessage(tabId, req) as Promise<ReplyOf<T>>;
 }
