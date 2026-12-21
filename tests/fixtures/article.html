@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>The quiet return of the night train · Field Notes</title>
+    <style>
+      body { margin: 0; font: 16px/1.5 Georgia, serif; color: #222; background: #fff; }
+      .top { position: sticky; top: 0; display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: #0f3d3e; color: #fff; z-index: 10; }
+      .top a { color: #cde; text-decoration: none; font: 600 14px/1 system-ui, sans-serif; }
+      .top .brand { font: 700 18px/1 system-ui, sans-serif; margin-right: auto; color: #fff; }
+      .icon-btn { width: 18px; height: 18px; padding: 0; border: 0; border-radius: 4px; background: #e0b84a; cursor: pointer; }
+      main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; max-width: 1080px; margin: 0 auto; padding: 40px 24px; }
+      article p { text-align: justify; }
+      .kicker { color: #aaa; font: 600 13px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      h1 { font-size: 40px; line-height: 1.1; margin: 8px 0 16px; }
+      .byline { color: #999; font-size: 14px; }
+      figure { margin: 24px 0; }
+      figure img { width: 100%; height: auto; display: block; background: #d8e3e0; }
+      figcaption { color: #777; font-size: 13px; }
+      aside { font: 14px/1.5 system-ui, sans-serif; }
+      .ad { height: 250px; display: grid; place-items: center; background: repeating-linear-gradient(45deg, #fde68a 0 12px, #fcd34d 12px 24px); color: #78350f; font-weight: 700; }
+      .newsletter input { width: 100%; padding: 8px; margin: 8px 0; }
+      .cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; padding: 16px 24px; background: #111; color: #eee; font: 14px/1.4 system-ui, sans-serif; z-index: 20; }
+      .faint { color: #b5b5b5; }
+      @keyframes wobble { 50% { transform: rotate(3deg); } }
+      .spin { display: inline-block; animation: wobble 1s infinite; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#">Field Notes</a>
+      <a href="#">Travel</a>
+      <a href="#">Climate</a>
+      <a href="#">Cities</a>
+      <button class="icon-btn"><svg width="10" height="10"></svg></button>
+    </header>
+
+    <main>
+      <article>
+        <p class="kicker">Travel · <span class="spin">New</span></p>
+        <h1>The quiet return of the night train</h1>
+        <p class="byline">By Ines Marlowe · 9 min read</p>
+
+        <figure>
+          <img src="train.svg" width="720" height="360" />
+          <figcaption>A sleeper service crossing the Alps shortly after dawn.</figcaption>
+        </figure>
+
+        <p>For most of the last thirty years, the overnight train looked like a relic. Budget airlines made it cheaper to fly between European capitals than to book a couchette, and one by one the old sleeper routes were cancelled. By 2016 the network that once linked Paris to Moscow and Amsterdam to Rome had shrunk to a handful of loss-making lines kept alive by nostalgia and subsidy.</p>
+        <p>Then something changed. Travellers began counting the carbon cost of a short flight, and rail operators noticed that a train leaving at nine in the evening and arriving at eight the next morning saves a night in a hotel as well as a day of travel. Austria's national railway bought the routes its neighbours abandoned, and within five years it was running the largest night-train network on the continent.</p>
+
+        <h2>Why the comeback is fragile</h2>
+        <p>Running a sleeper is expensive. Each carriage carries far fewer people than a daytime coach, the staff work through the night, and track access charges in some countries are set as though every train were a high-speed express. Operators say that without fairer pricing, many new routes will struggle to break even once the novelty fades.</p>
+        <p class="faint">Rolling stock is the other constraint. New sleeper carriages take years to design, certify and build, and only a few factories in Europe make them. Several launches have been delayed because the trains simply were not ready.</p>
+
+        <h4>What travellers can do</h4>
+        <p>Book early, travel mid-week, and be flexible about the class of berth. A reclining seat is a fraction of the price of a private compartment, and on many routes a six-berth couchette still costs less than a hotel room. Most importantly, keep using the trains: routes survive on demand.</p>
+
+        <img src="ticket.svg" width="320" height="160" />
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1" />
+      </article>
+
+      <aside>
+        <div class="ad adsbox">Advertisement</div>
+        <form class="newsletter">
+          <h3>Get the weekly dispatch</h3>
+          <input type="email" placeholder="Email address" />
+          <input type="text" />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p><a href="#"></a></p>
+      </aside>
+    </main>
+
+    <div class="cookie-banner">We use cookies to improve your experience. <button>Accept all</button></div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160">
+  <rect width="320" height="160" rx="14" fill="#fff4dc" stroke="#d9a441" stroke-width="3"/>
+  <text x="24" y="52" font-family="Georgia" font-size="26" fill="#0f3d3e">Vienna → Hamburg</text>
+  <text x="24" y="90" font-family="Georgia" font-size="16" fill="#6b5a3a">Nightjet NJ 490 · Couchette 6</text>
+  <text x="24" y="124" font-family="Georgia" font-size="16" fill="#6b5a3a">Dep 19:58 · Arr 09:14</text>
+</svg>
