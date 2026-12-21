@@ -275,9 +275,10 @@ textarea {
   list-style: none;
 }
 
-.rx-items li + li::before {
+/* Separators trail each item so a wrapped line never starts with one. */
+.rx-items li:not(:last-child)::after {
   content: '·';
-  margin-right: var(--s2);
+  margin-left: var(--s2);
   opacity: 0.55;
 }
 
@@ -621,6 +622,11 @@ textarea {
   box-shadow: var(--shadow);
 }
 
+.seg.fonts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
 .seg.fonts button {
   font-size: var(--t-md);
 }
@@ -737,7 +743,21 @@ textarea {
 }
 
 .action b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--t-sm);
+}
+
+.action svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .action span {
@@ -1080,7 +1100,6 @@ textarea.input {
   padding: var(--s3) var(--s4);
   list-style: none;
   font-size: var(--t-sm);
-  columns: 2 140px;
 }
 
 .passed li {

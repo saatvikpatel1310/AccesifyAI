@@ -54,7 +54,10 @@ export function FocusView({ api, tab, live, toast }: { api: SettingsApi; tab: Ta
               <IconHash /> Click hints
             </b>
             <span>
-              Number every control; type one to click. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>
+              Number every control; type one to click.{' '}
+              <span style={{ whiteSpace: 'nowrap' }}>
+                <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>
+              </span>
             </span>
           </button>
           <button type="button" class="action" aria-pressed={live.voice.listening} onClick={toggleVoice}>
