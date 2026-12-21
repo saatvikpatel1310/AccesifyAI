@@ -67,6 +67,7 @@ async function copyStatic() {
   await writeFile(join(dist, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
   await cp(join(root, 'src/panel/index.html'), join(dist, 'panel/index.html'));
+  await cp(join(root, 'src/panel/styles.css'), join(dist, 'panel/styles.css'));
   await cp(join(root, 'public'), dist, { recursive: true });
 
   for (const [pkgName, file, out] of FONTS) {
