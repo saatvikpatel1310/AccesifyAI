@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="system-ui, sans-serif">
+  <rect width="720" height="300" fill="#ffffff"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#222">Night trains: on time vs delayed, by route</text>
+  <g font-size="13" fill="#444">
+    <rect x="470" y="22" width="14" height="14" fill="#2ca02c"/><text x="490" y="34">On time</text>
+    <rect x="570" y="22" width="14" height="14" fill="#d62728"/><text x="590" y="34">Delayed</text>
+  </g>
+  <line x1="40" y1="260" x2="700" y2="260" stroke="#ccc"/>
+  <g>
+    <rect x="60"  y="90"  width="38" height="170" fill="#2ca02c"/><rect x="100" y="200" width="38" height="60"  fill="#d62728"/>
+    <rect x="170" y="120" width="38" height="140" fill="#2ca02c"/><rect x="210" y="160" width="38" height="100" fill="#d62728"/>
+    <rect x="280" y="80"  width="38" height="180" fill="#2ca02c"/><rect x="320" y="220" width="38" height="40"  fill="#d62728"/>
+    <rect x="390" y="150" width="38" height="110" fill="#2ca02c"/><rect x="430" y="130" width="38" height="130" fill="#d62728"/>
+    <rect x="500" y="100" width="38" height="160" fill="#2ca02c"/><rect x="540" y="190" width="38" height="70"  fill="#d62728"/>
+    <rect x="610" y="170" width="38" height="90"  fill="#2ca02c"/><rect x="650" y="110" width="38" height="150" fill="#d62728"/>
+  </g>
+  <g font-size="12" fill="#555" text-anchor="middle">
+    <text x="99" y="280">Vienna</text><text x="209" y="280">Paris</text><text x="319" y="280">Zurich</text>
+    <text x="429" y="280">Berlin</text><text x="539" y="280">Prague</text><text x="649" y="280">Rome</text>
+  </g>
+</svg>

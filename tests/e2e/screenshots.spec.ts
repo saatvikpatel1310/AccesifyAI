@@ -15,6 +15,13 @@ const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../../docs/images'
 mkdirSync(OUT, { recursive: true });
 
 const PAGE = { width: 1100, height: 820 };
+
+/** Background tabs pause transitions; bring the page forward before capturing. */
+async function shoot(p: Page): Promise<Buffer> {
+  await p.bringToFront();
+  await p.waitForTimeout(350);
+  return p.screenshot();
+}
 const PANEL = { width: 400, height: 820 };
 
 /** Place a page shot and a panel shot side by side, like Chrome with the side panel open. */
@@ -49,9 +56,10 @@ for (const dark of [false, true]) {
     await panel.getByRole('button', { name: /Dyslexia/ }).click();
     await panel.getByRole('button', { name: /Focus/ }).click();
     await page.waitForTimeout(800);
-    await page.mouse.move(420, 520);
-    await page.waitForTimeout(400);
-    await compose(host, await page.screenshot(), await panel.screenshot(), `hero${suffix}.png`, dark);
+    await page.bringToFront();
+    await page.mouse.move(300, 230);
+    await page.waitForTimeout(600);
+    await compose(host, await shoot(page), await panel.screenshot(), `hero${suffix}.png`, dark);
 
     // 2. Audit.
     await panel.evaluate(() => chrome.storage.local.clear());
@@ -62,14 +70,14 @@ for (const dark of [false, true]) {
     await panel.locator('.issue', { hasText: 'Text has enough contrast' }).locator('summary').click();
     await panel.locator('.finding', { hasText: 'Rolling stock' }).click();
     await page.waitForTimeout(900);
-    await compose(host, await page.screenshot(), await panel.screenshot(), `audit${suffix}.png`, dark);
+    await compose(host, await shoot(page), await panel.screenshot(), `audit${suffix}.png`, dark);
 
     if (!dark) {
       // 3. Reader view.
       await panel.getByRole('tab', { name: 'Read' }).click();
       await panel.getByRole('button', { name: /Reader view/ }).click();
       await page.waitForTimeout(500);
-      await compose(host, await page.screenshot(), await panel.screenshot(), 'reader.png');
+      await compose(host, await shoot(page), await panel.screenshot(), 'reader.png');
       await page.keyboard.press('Escape');
 
       // 4. Click hints + See tab.
@@ -81,7 +89,7 @@ for (const dark of [false, true]) {
       await panel.getByRole('tab', { name: 'Focus' }).click();
       await panel.getByRole('button', { name: /Click hints/ }).click();
       await page.waitForTimeout(400);
-      await compose(host, await page.screenshot(), await panel.screenshot(), 'hints.png');
+      await compose(host, await shoot(page), await panel.screenshot(), 'hints.png');
       await page.keyboard.press('Escape');
       await panel.evaluate(() => chrome.storage.local.clear());
 
@@ -90,7 +98,7 @@ for (const dark of [false, true]) {
       const grab = async (colorVision: string) => {
         await panel.evaluate((cv) => chrome.storage.local.set({ global: { colorVision: cv } }), colorVision);
         await page.waitForTimeout(500);
-        return `data:image/png;base64,${(await page.locator('figure img').screenshot()).toString('base64')}`;
+        return `data:image/png;base64,${(await page.locator('img[src="chart.svg"]').screenshot()).toString('base64')}`;
       };
       const original = await grab('off');
       const corrected = await grab('deutan');
@@ -101,7 +109,7 @@ for (const dark of [false, true]) {
         [corrected, '', 'Corrected by Accesify'],
         [corrected, 'url(#d)', 'Corrected, seen with deuteranopia'],
       ];
-      await host.setViewportSize({ width: 1240, height: 330 });
+      await host.setViewportSize({ width: 1240, height: 100 });
       await host.setContent(`
         <style>
           @font-face{font-family:A;src:url(data:font/woff2;base64,${font})}
