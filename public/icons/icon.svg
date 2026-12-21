@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Accesify</title>
+  <rect width="128" height="128" rx="30" fill="#1b1915"/>
+  <!-- Optotype "E": a 5×5 grid, stroke = one fifth of the letter, as on an eye chart -->
+  <rect x="30" y="30" width="13.6" height="68" fill="#f4f0e8"/>
+  <rect x="30" y="30" width="68" height="13.6" fill="#f4f0e8"/>
+  <rect x="30" y="57.2" width="68" height="13.6" fill="#e4572e"/>
+  <rect x="30" y="84.4" width="68" height="13.6" fill="#f4f0e8"/>
+</svg>
