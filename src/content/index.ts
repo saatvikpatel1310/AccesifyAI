@@ -10,6 +10,8 @@ import { purge } from './dom';
 import { Engine } from './engine';
 import { route, destroyActions } from './router';
 import { features } from './features';
+import { readerSync } from './actions';
+import { bindEngine } from './context';
 
 const TAKEOVER = 'accesify:takeover';
 
@@ -19,7 +21,8 @@ function main(): void {
   document.dispatchEvent(new CustomEvent(TAKEOVER));
   purge();
 
-  const engine = new Engine(features);
+  const engine = new Engine([...features, readerSync]);
+  bindEngine(engine);
   const host = hostOf(location.href);
 
   void load(host).then((r) => engine.render(r.settings));
@@ -44,6 +47,7 @@ function main(): void {
       }
       destroyActions();
       engine.destroy();
+      bindEngine(null);
     },
     { once: true },
   );
