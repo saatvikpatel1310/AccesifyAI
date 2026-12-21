@@ -36,10 +36,15 @@ const KEEP =
   ':not(i):not([class*="icon" i]):not([class*="fa-"]):not([class*="material" i]):not([class*="glyph" i])' +
   ':not([class*="symbol" i]):not(code):not(pre):not(kbd):not(samp):not(pre *):not(code *):not(svg *)';
 
-function fontCss(font: FontChoice): string {
-  if (font === 'site') return '';
+/** The CSS family name Accesify registers for a bundled font. */
+export function familyOf(font: Exclude<FontChoice, 'site'>): string {
+  return FACES[font].family;
+}
+
+/** @font-face rules for a bundled font (document-level, usable in shadow roots too). */
+export function fontFaces(font: Exclude<FontChoice, 'site'>): string {
   const { family, faces } = FACES[font];
-  const faceCss = faces
+  return faces
     .map(
       ([file, weight]) => `@font-face {
         font-family: '${family}';
@@ -50,8 +55,12 @@ function fontCss(font: FontChoice): string {
       }`,
     )
     .join('\n');
-  return `${faceCss}
-    body, body *${KEEP} { font-family: '${family}', system-ui, sans-serif !important; }`;
+}
+
+function fontCss(font: FontChoice): string {
+  if (font === 'site') return '';
+  return `${fontFaces(font)}
+    body, body *${KEEP} { font-family: '${familyOf(font)}', system-ui, sans-serif !important; }`;
 }
 
 function spacingCss(s: Settings): string {
