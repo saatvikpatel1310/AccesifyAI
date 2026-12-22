@@ -1,29 +1,53 @@
 # Contributing
 
-Thanks for helping make the web easier to use. Bug reports from people who rely on assistive technology are especially valuable. If something doesn't work with your screen reader, switch, voice setup or reading needs, please open an issue.
+Accesify is a personal project and its code is not open source (see
+[LICENSE](LICENSE)), but bug reports and ideas are very welcome. Reports from
+people who use assistive technology are especially valuable.
 
-## Setup
+## Reporting a problem
+
+Websites differ wildly, so the most useful bug report lets me see what you saw:
+
+- **The page.** A public address where it happens. If it's a page behind a
+  login, find a public page that shows the same problem rather than sharing
+  anything private.
+- **What's switched on.** Copy the **Rx** line from the top of the panel (for
+  example `LEXEND · SPACING · DARK`). It lists every active adjustment.
+- **What happened, and what you expected.**
+- **Audit results you think are wrong?** Open **Check**, press **Copy report**,
+  and paste the Markdown along with which finding is wrong.
+- **Your setup.** Chrome version, operating system, and any assistive
+  technology you use (screen reader, voice control, switch access, magnifier).
+
+Open an issue at
+[github.com/saatvikpatel1310/AccesifyAI/issues](https://github.com/saatvikpatel1310/AccesifyAI/issues).
+
+## Working on Accesify
+
+Requires Node 20 or newer.
 
 ```bash
 npm install
-npm run dev          # rebuilds dist/ on change
+npm run dev     # rebuilds dist/ on every change
 ```
 
-Load `dist/` at `chrome://extensions` (Developer mode → **Load unpacked**). After a rebuild, press the reload icon on the Accesify card, then refresh the page you're testing.
+Load `dist/` as an unpacked extension in `chrome://extensions` (Developer mode
+on), then click the toolbar icon to open the panel. After a rebuild, reload
+the extension and refresh the page you're testing.
 
-## Before you open a pull request
+Before a pull request:
 
 ```bash
-npm run check        # typecheck + unit tests + build
-npx playwright install chromium   # first time only
-npm run test:e2e     # the real extension in real Chromium
+npm run check                       # typecheck, unit tests, build
+npx playwright install chromium     # first time only
+npm run test:e2e                    # the extension in real Chromium
 ```
 
-- **New page feature?** Add a `Feature` in `src/content/features/`. Its `apply` must be idempotent and must undo itself when its settings return to the defaults. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- **New audit rule?** Add it to `src/content/audit/rules.ts` with plain-language `why` and `fix` text, plus a jsdom unit test.
-- **UI change?** Use the tokens in `src/panel/styles.css`. `tests/unit/palette.test.ts` checks text contrast in both themes. Every control needs a keyboard path and an accessible name.
-- **Screenshots** in the README are generated with `SCREENSHOTS=1 npx playwright test screenshots`.
+Ground rules:
 
-## Commit style
-
-[Conventional Commits](https://www.conventionalcommits.org/): `feat(content): …`, `fix(panel): …`, `test: …`, `docs: …`. Keep each commit to one change.
+- Page features live in `src/content/features` and must undo themselves
+  completely when their settings return to the defaults.
+- Audit rules come with plain-language "why" and "fix" text and a unit test.
+- Panel colours come from the tokens in `src/panel/styles.css`; the palette
+  test checks their contrast in both themes.
+- Nothing leaves the device: no network requests, no analytics.
