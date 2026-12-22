@@ -125,12 +125,14 @@ test('pausing restores the untouched page', async () => {
 test('settings can be scoped to one site', async () => {
   await panel.getByRole('radio', { name: 'This site' }).click();
   await panel.getByRole('button', { name: /Calm/ }).click();
-  const stored = (await panel.evaluate(() => chrome.storage.local.get(['global', 'sites']))) as {
-    global?: { stopMotion?: boolean };
-    sites: Record<string, { stopMotion: boolean }>;
-  };
-  expect(stored.sites['127.0.0.1'].stopMotion).toBe(true);
-  expect(stored.global?.stopMotion ?? false).toBe(false);
+  // The panel coalesces writes (50 ms), so wait for storage rather than reading once.
+  const stored = () =>
+    panel.evaluate(() => chrome.storage.local.get(['global', 'sites'])) as Promise<{
+      global?: { stopMotion?: boolean };
+      sites?: Record<string, { stopMotion?: boolean }>;
+    }>;
+  await expect.poll(async () => (await stored()).sites?.['127.0.0.1']?.stopMotion).toBe(true);
+  expect((await stored()).global?.stopMotion ?? false).toBe(false);
 });
 
 test('reader view extracts the article into an isolated, closable dialog', async () => {
