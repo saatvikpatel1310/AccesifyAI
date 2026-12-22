@@ -1,0 +1,15 @@
+name: Idea
+description: Something that would make the web easier for you to use
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What gets in your way?
+      description: Describe the barrier, not just the solution. "Long paragraphs blur together" is more useful than "add feature X".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What might help?

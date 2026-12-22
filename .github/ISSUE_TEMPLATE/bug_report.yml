@@ -1,0 +1,29 @@
+name: Bug report
+description: Something on a page didn't work, or Accesify broke a site
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      description: The address of a page where it happens (if you can share it)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Active adjustments
+      description: Copy the "Rx" line from the top of the panel
+  - type: input
+    id: at
+    attributes:
+      label: Assistive technology
+      description: Screen reader, voice control, switch access, magnifier… (optional)
+  - type: input
+    id: chrome
+    attributes:
+      label: Chrome version and OS
