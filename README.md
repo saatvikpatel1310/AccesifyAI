@@ -194,4 +194,6 @@ Issues from people who use assistive technology are the most valuable kind. See 
 
 ## License
 
-Copyright © 2026 Saatvik Patel. All rights reserved.
+Copyright © 2026 Saatvik Patel. All rights reserved. The source is published for viewing; see [LICENSE](LICENSE) for what is and isn't permitted. Bundled third-party components (Preact, Mozilla Readability, and the Atkinson Hyperlegible, Lexend and OpenDyslexic typefaces) keep their own licenses, listed in [NOTICE](NOTICE).
+
+Accesify is an independent project and is not affiliated with or endorsed by Google. Chrome and Gemini are trademarks of Google LLC.

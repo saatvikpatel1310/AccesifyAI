@@ -69,6 +69,8 @@ async function copyStatic() {
   await cp(join(root, 'src/panel/index.html'), join(dist, 'panel/index.html'));
   await cp(join(root, 'src/panel/styles.css'), join(dist, 'panel/styles.css'));
   await cp(join(root, 'public'), dist, { recursive: true });
+  await cp(join(root, 'LICENSE'), join(dist, 'LICENSE'));
+  await cp(join(root, 'NOTICE'), join(dist, 'NOTICE'));
 
   for (const [pkgName, file, out] of FONTS) {
     await cp(join(root, 'node_modules', pkgName, 'files', file), join(dist, 'fonts', out));

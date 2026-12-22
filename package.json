@@ -4,6 +4,7 @@
   "private": true,
   "description": "Reshape any website around the way you see, read and move. An on-device accessibility layer for Chrome.",
   "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "node scripts/build.mjs --watch",
     "build": "node scripts/build.mjs",
