@@ -9,11 +9,6 @@
 A private, on-device accessibility layer for Chrome: vision, reading, focus and motor adjustments,<br>
 a WCAG 2.2 audit, and built-in AI that never sends a word off your computer.
 
-[![CI](https://github.com/saatvikpatel1310/AccesifyAI/actions/workflows/ci.yml/badge.svg)](https://github.com/saatvikpatel1310/AccesifyAI/actions/workflows/ci.yml)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-1b1915)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-1b1915)
-![On-device AI](https://img.shields.io/badge/AI-on--device-b23c17)
-
 </div>
 
 <picture>
